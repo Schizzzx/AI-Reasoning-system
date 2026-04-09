@@ -1,0 +1,35 @@
+# Facts about people
+person(alice).
+person(bob).
+person(clara).
+person(diana).
+person(edgar).
+person(fiona).
+person(george).
+
+female(alice).
+male(bob).
+female(clara).
+female(diana).
+male(edgar).
+female(fiona).
+male(george).
+
+# Parent relations
+parent(alice, bob).
+parent(alice, clara).
+parent(bob, diana).
+parent(bob, edgar).
+parent(clara, fiona).
+parent(fiona, george).
+
+# Basic classification
+human(X) :- person(X).
+mortal(X) :- human(X).
+
+# Family reasoning rules
+grandparent(X, Y) :- parent(X, Z), parent(Z, Y).
+ancestor(X, Y) :- parent(X, Y).
+ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y).
+sibling(X, Y) :- parent(Z, X), parent(Z, Y), neq(X, Y).
+mother(X, Y) :- female(X), parent(X, Y).
